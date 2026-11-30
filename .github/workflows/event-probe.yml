@@ -1,0 +1,10 @@
+name: event-probe
+on:
+  push:
+    paths: ['.github/workflows/event-probe.yml', 'probe/**']
+  pull_request:
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo "event=${{ github.event_name }} actor=${{ github.actor }}"
